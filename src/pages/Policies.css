@@ -1,0 +1,42 @@
+.policies-page {
+  padding: 0;
+}
+
+.policies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.policy-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.policy-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.status-active {
+  background-color: #d1fae5;
+  color: #059669;
+}
+
+.status-pending {
+  background-color: #fed7aa;
+  color: #d97706;
+}
+
+.status-expired {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.status-cancelled {
+  background-color: #e5e7eb;
+  color: #6b7280;
+}

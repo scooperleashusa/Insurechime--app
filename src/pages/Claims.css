@@ -1,0 +1,56 @@
+.claims-page {
+  padding: 0;
+}
+
+.claims-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.claim-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.claim-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.status-submitted {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.status-under_review {
+  background-color: #fed7aa;
+  color: #d97706;
+}
+
+.status-approved {
+  background-color: #d1fae5;
+  color: #059669;
+}
+
+.status-denied {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.status-paid {
+  background-color: #e9d5ff;
+  color: #7c3aed;
+}
+
+.claim-description {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+  color: #6b7280;
+  line-height: 1.6;
+}

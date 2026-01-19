@@ -1,0 +1,214 @@
+.ai-assistant {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.ai-assistant__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ai-assistant__header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.ai-assistant__badge {
+  padding: 0.25rem 0.75rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.ai-assistant__messages {
+  max-height: 500px;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--background-secondary);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.ai-assistant__message {
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.ai-assistant__message--user {
+  text-align: right;
+}
+
+.ai-assistant__message--assistant {
+  text-align: left;
+}
+
+.ai-assistant__message-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.ai-assistant__message--user .ai-assistant__message-header {
+  flex-direction: row-reverse;
+}
+
+.ai-assistant__message-role {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ai-assistant__message-time {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.ai-assistant__message-content {
+  display: inline-block;
+  padding: 1rem;
+  border-radius: 12px;
+  max-width: 80%;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.ai-assistant__message--user .ai-assistant__message-content {
+  background: var(--primary-color);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.ai-assistant__message--assistant .ai-assistant__message-content {
+  background: white;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 4px;
+}
+
+.ai-assistant__error {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: var(--error-bg);
+  border: 1px solid var(--error-color);
+  border-radius: 8px;
+  color: var(--error-color);
+}
+
+.ai-assistant__input {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.ai-assistant__input textarea {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.ai-assistant__input textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--primary-color-light);
+}
+
+.ai-assistant__input textarea:disabled {
+  background: var(--background-secondary);
+  cursor: not-allowed;
+}
+
+.ai-assistant__suggestions {
+  padding: 1rem;
+  background: var(--background-secondary);
+  border-radius: 8px;
+}
+
+.ai-assistant__suggestions p {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ai-assistant__suggestions button {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+.ai-assistant__suggestions button:hover {
+  background: var(--primary-color-light);
+  border-color: var(--primary-color);
+  transform: translateX(4px);
+}
+
+.ai-assistant__suggestions button:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scrollbar styling */
+.ai-assistant__messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ai-assistant__messages::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+  border-radius: 4px;
+}
+
+.ai-assistant__messages::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.ai-assistant__messages::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .ai-assistant__message-content {
+    max-width: 90%;
+  }
+
+  .ai-assistant__input {
+    flex-direction: column;
+  }
+
+  .ai-assistant__input textarea {
+    min-height: 80px;
+  }
+}

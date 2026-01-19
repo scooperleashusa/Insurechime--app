@@ -1,0 +1,27 @@
+{
+      "name": "insureX Web App",
+        "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+          "features": {
+              "ghcr.io/devcontainers/features/git:1": {},
+                  "ghcr.io/devcontainers/features/node:1": {}
+                    },
+                      "customizations": {
+                          "vscode": {
+                                "extensions": [
+                                        "esbenp.prettier-vscode",
+                                                "dbaeumer.vscode-eslint",
+                                                        "ms-azuretools.vscode-docker"
+                                                              ]
+                                                                  }
+                                                                    },
+                                                                      "postCreateCommand": "npm install",
+                                                                        "forwardPorts": [3000],
+                                                                          "portsAttributes": {
+                                                                              "3000": {
+                                                                                    "label": "InsureX Web App",
+                                                                                          "onAutoForward": "openBrowser"
+                                                                                              }
+                                                                                                }
+                                                                                                }
+                                                                                                
+}

@@ -1,0 +1,48 @@
+.quotes-page {
+  padding: 0;
+}
+
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.quote-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.quote-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.status-pending {
+  background-color: #fed7aa;
+  color: #d97706;
+}
+
+.status-ready {
+  background-color: #d1fae5;
+  color: #059669;
+}
+
+.status-accepted {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.status-declined {
+  background-color: #e5e7eb;
+  color: #6b7280;
+}
+
+.status-expired {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
