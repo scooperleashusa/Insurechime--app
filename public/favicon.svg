@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Shield shape with gradient -->
+  <defs>
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main shield -->
+  <path d="M16 2 L28 8 L28 16 C28 23 22 28 16 30 C10 28 4 23 4 16 L4 8 Z"
+        fill="url(#shieldGradient)"
+        stroke="#1e3a8a"
+        stroke-width="1"/>
+
+  <!-- Checkmark -->
+  <path d="M12 16 L15 19 L21 12"
+        stroke="#ffffff"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"/>
+
+  <!-- Subtle highlight -->
+  <path d="M16 3 L26 8 L26 15 C26 21 21.5 25.5 16 27.5"
+        fill="none"
+        stroke="rgba(255,255,255,0.2)"
+        stroke-width="1"/>
+</svg>

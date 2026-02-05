@@ -70,7 +70,7 @@ npm run build
 firebase deploy
 ```
 
-This will give you a Firebase hosting URL: `https://your-project.web.app`
+This will give you a Firebase hosting URL: `https://c78df8f4d9b41fcc0d251d68cc16aed6.web.app`
 
 ### 2.3 Get Firebase Hosting Name Servers
 
@@ -99,6 +99,40 @@ Cloudflare will show you **4 nameservers**. Go to your domain registrar (GoDaddy
    - (Your registrar will show the exact ones)
 4. Save changes (takes 24-48 hours to fully propagate)
 
+---
+
+## Step 4: Custom Domain Verification
+
+### 4.1 Add Domain to Firebase Console
+
+1. Go to the [Firebase Console](https://console.firebase.google.com/)
+2. Select **Hosting** from the sidebar
+3. Click **Add custom domain**
+4. Enter `insurechimepets.com` and `www.insurechimepets.com`
+5. Firebase will provide 2 A Records and potentially a TXT record for verification.
+
+### 4.2 Add Records to Cloudflare
+
+In your Cloudflare Dashboard (DNS tab) for `insurechimepets.com`:
+
+1. **Verification (if needed)**: Add the TXT record provided by Firebase.
+2. **Root Domain**: Add **A Records** pointing to the Firebase IPs (or **CNAME** if using CNAME flattening).
+3. **WWW Subdomain**: Add a **CNAME** for `www` pointing to `insurechimepets.com` or your Firebase App URL (`your-project.web.app`).
+
+---
+
+## Step 5: Cloudflare Worker (Optional but Recommended)
+
+The `cloudflare-worker.js` file handles the 301 redirect from `www` to root.
+
+1. Install Wrangler: `npm install -g wrangler`
+2. Login: `wrangler login`
+3. Deploy: `wrangler deploy`
+
+---
+
+## Step 6: Final Verification
+
 ### 3.3 Add DNS Records in Cloudflare
 
 1. Go to **DNS Management** in Cloudflare
@@ -109,7 +143,7 @@ Cloudflare will show you **4 nameservers**. Go to your domain registrar (GoDaddy
 **Option A: Using CNAME (Recommended)**
 - **Type:** CNAME
 - **Name:** `www` (or your subdomain)
-- **Target:** `your-project.web.app`
+- **Target:** `c78df8f4d9b41fcc0d251d68cc16aed6.web.app`
 - **TTL:** Auto
 - **Proxy Status:** Proxied (orange cloud)
 
@@ -120,8 +154,8 @@ Cloudflare will show you **4 nameservers**. Go to your domain registrar (GoDaddy
 
 **Add both:**
 ```
-www   CNAME   your-project.web.app   (Proxied)
-@     CNAME   your-project.web.app   (Proxied)
+www   CNAME   c78df8f4d9b41fcc0d251d68cc16aed6.web.app   (Proxied)
+@     CNAME   c78df8f4d9b41fcc0d251d68cc16aed6.web.app   (Proxied)
 ```
 
 ### 3.4 Cloudflare SSL/TLS Settings
@@ -158,12 +192,20 @@ Or in Rules → Page Rules:
 
 ### 4.2 Add Firebase DNS Records to Cloudflare
 
-Firebase will give you specific DNS records. Add them to Cloudflare:
+Firebase App Hosting requires these specific DNS records. Add them to Cloudflare:
 
 ```
+Type: A
+Name: www
+Value: 35.219.200.6
+
 Type: TXT
-Name: _firebase.insurechimepets.com
-Value: [Firebase verification code]
+Name: www
+Value: fah-claim=002-02-82802598-9de0-45bd-a9ad-5c842f30b6a6
+
+Type: CNAME
+Name: _acme-challenge_ch6d4t7ytio3ccze
+Value: ef0e6dde-1d3e-4c0b-9a03-3bf40b6774ba.9.authorize.certificatemanager.goog.
 ```
 
 And any A records if needed.
@@ -206,7 +248,7 @@ VITE_APP_URL=https://insurechimepets.com
 VITE_API_BASE_URL=https://api.insurechimepets.com/v1
 
 # Firebase Hosting
-VITE_FIREBASE_PROJECT_ID=your-firebase-project-id
+VITE_FIREBASE_PROJECT_ID=c78df8f4d9b41fcc0d251d68cc16aed6
 ```
 
 ---
@@ -239,7 +281,7 @@ jobs:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
           channelId: live
-          projectId: your-firebase-project-id
+          projectId: c78df8f4d9b41fcc0d251d68cc16aed6
 ```
 
 ### 7.2 Get Firebase Service Account

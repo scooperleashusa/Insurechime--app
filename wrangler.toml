@@ -1,0 +1,19 @@
+name = "insurechime-worker"
+main = "cloudflare-worker.js"
+compatibility_date = "2024-01-01"
+
+zone_id = "6b861ea059ef5162e22df6a87ea17d77"
+
+[builders]
+watch_dir = "src"
+
+[site]
+bucket = "./dist"
+
+[[routes]]
+pattern = "insurechimepets.com/*"
+zone_name = "insurechimepets.com"
+
+[[routes]]
+pattern = "www.insurechimepets.com/*"
+zone_name = "insurechimepets.com"
